@@ -879,6 +879,7 @@ contexts:
       set:
         - expect-block
         - generic-where-clause
+        - bases-clause
         - generic-parameters-clause
     - include: else-pop
     - include: eol-pop
@@ -909,6 +910,7 @@ contexts:
         2: keyword.declaration.type.slang
       push:
         - typealias-declaration-meta
+        - generic-where-clause
         - expect-type-expression
         - expect-assignment-operator
         - expect-type-expression
@@ -929,8 +931,9 @@ contexts:
       scope: entity.name.function.slang
       set:
         - expect-block
-        - result-type-clause
         - generic-where-clause
+        - result-type-clause
+        - throws-clause
         - parameters-clause
         - generic-parameters-clause
     - include: else-pop
@@ -1007,8 +1010,8 @@ contexts:
       scope: entity.name.function.slang
       set:
         - expect-block
-        - throws-clause
         - generic-where-clause
+        - throws-clause
         - expect-traditional-parameters-clause
         - generic-parameters-clause
     - include: fail-traditional-declaration
