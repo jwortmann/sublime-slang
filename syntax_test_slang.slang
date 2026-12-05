@@ -1780,3 +1780,64 @@
 //                                ^^ meta.function-call.arguments.slang meta.function-call.arguments.slang
 //                                ^ punctuation.section.arguments.begin.slang
 //                                 ^^ punctuation.section.arguments.end.slang
+
+// ===[ Namespace entry]========================================================
+
+    ns::Type info;
+//  ^^^^^^^^ entity.name.namespace.slang
+//          ^^ punctuation.accessor.double-colon.slang
+//            ^^^^^^^^ support.type.slang
+//                     ^^^^ variable.other.slang
+
+    ns1::ns2::Type fooBar()
+//  ^^^^^^^^^ entity.name.namespace.slang
+//           ^^ punctuation.accessor.double-colon.slang
+//             ^^^^^^^^ entity.name.namespace.slang
+//                     ^^ punctuation.accessor.double-colon.slang
+//                       ^^^^^^^^ support.type.slang
+//                                ^^^^^^^ entity.name.function.slang
+    {
+        return ns1::MyFunction();
+//             ^^^^^^^^ entity.name.namespace.slang
+//                     ^^ punctuation.accessor.double-colon.slang
+//                       ^^^^^^^^ meta.function-call.identifier.slang support.type.slang
+//                               ^^ punctuation.section.arguments.begin.slang
+//                                 ^ punctuation.section.arguments.end.slang
+    }
+
+// SYNTAX TEST "Packages/Slang/Slang.sublime-syntax"
+
+    ns::ResultType computeValue(
+//  ^^ entity.name.namespace.slang
+//    ^^ punctuation.accessor.double-colon.slang
+//      ^^^^^^^^^^ support.type.slang
+//                 ^^^^^^^^^^^^ entity.name.function.slang
+//                             ^ punctuation.section.parameters.begin.slang
+        DataContext* ctx,
+//      ^^^^^^^^^^^ support.type.slang
+//                 ^ keyword.operator.arithmetic.slang
+//                   ^^^ variable.parameter.slang
+//                      ^ punctuation.separator.parameters.slang
+        sub::ItemInfo item,
+//      ^^^ entity.name.namespace.slang
+//         ^^ punctuation.accessor.double-colon.slang
+//           ^^^^^^^^ support.type.slang
+//                    ^^^^ variable.parameter.slang
+//                        ^ punctuation.separator.parameters.slang
+        Config cfg,
+//      ^^^^^^ support.type.slang
+//             ^^^ variable.parameter.slang
+//                ^ punctuation.separator.parameters.slang
+        float3 baseColor
+//      ^^^^^^ storage.type.slang
+//             ^^^^^^^^^ variable.parameter.slang
+    ) {
+//  ^ punctuation.section.parameters.end.slang
+//    ^ punctuation.section.block.begin.slang
+        ns::ResultType outVal;
+//      ^^ entity.name.namespace.slang
+//        ^^ punctuation.accessor.double-colon.slang
+//          ^^^^^^^^^^ support.type.slang
+//                     ^^^^^^ variable.other.slang
+//                           ^ punctuation.terminator.semicolon.slang
+    }

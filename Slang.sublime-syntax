@@ -306,6 +306,7 @@ contexts:
   expressions:
     - include: literal-expressions
     - include: operators
+    - include: namespace-qualifier
     - include: parens
     - include: blocks
     - include: builtin-variables
@@ -538,6 +539,13 @@ contexts:
     - include: expressions
 
 # ===[ Accessors ]==============================================================
+
+  namespace-qualifier:
+    - match: '({{Identifier}})(\s*)(::)'
+      captures:
+        1: entity.name.namespace.slang
+        2: meta.path.slang
+        3: punctuation.accessor.double-colon.slang
 
   member-expressions:
   # https://github.com/shader-slang/slang/blob/master/docs/language-reference/expressions-member-access.md
@@ -1100,6 +1108,7 @@ contexts:
     - include: else-pop
 
   bases-clause-body:
+    - include: namespace-qualifier
     - include: reserved-word-pop
     - match: '{{Identifier}}'
       scope: entity.other.inherited-class.slang
@@ -1122,12 +1131,14 @@ contexts:
     - include: stdlib-interfaces
 
   type-expressions:
+    - include: namespace-qualifier
     - include: builtin-types
     - match: '{{Identifier}}'
       scope: support.type.slang
       push: type-parameters-clause
 
   expect-type-expression:
+    - include: namespace-qualifier
     - match: \bvoid\b
       scope: storage.type.slang
       pop: 1
@@ -1197,6 +1208,7 @@ contexts:
     - include: eol-pop
 
   generic-parameters-body:
+    - include: namespace-qualifier
     - meta_scope: meta.generic.slang
     - match: '>'
       scope: punctuation.definition.generic.end.slang
@@ -1222,6 +1234,7 @@ contexts:
     - include: eol-pop
 
   type-parameters-body:
+    - include: namespace-qualifier
     - meta_scope: meta.generic.slang
     - match: '>'
       scope: punctuation.definition.generic.end.slang
@@ -1237,6 +1250,7 @@ contexts:
     - include: eol-pop
 
   generic-where-clause:
+    - include: namespace-qualifier
     - match: \bwhere\b
       scope: keyword.other.slang
       push: generic-where-clause-body
